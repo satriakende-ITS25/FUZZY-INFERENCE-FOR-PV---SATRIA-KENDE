@@ -1,0 +1,113 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{datetime2}
+\usepackage{xparse}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+
+
+ \geometry{
+ a4paper,
+ total={170mm,257mm},
+ left=20mm,
+ top=20mm,
+ }
+
+ 
+ \usepackage{graphicx}
+ \usepackage{titling}
+
+ \title{Assignment 3\\
+Fuzzy Inference
+}
+% \author{Muhammad Qomaruz Zaman}
+\date{18 March 2025}
+ 
+ \usepackage{fancyhdr}
+\fancypagestyle{plain}{%  the preset of fancyhdr 
+    \fancyhf{} % clear all header and footer fields
+    \fancyfoot[R]{}
+    \fancyfoot[L]{}
+    \fancyhead[L]{\includegraphics[width=2cm]{ITS_pojok.png}}
+    \fancyhead[R]{ \DTMnow}
+}
+\makeatletter
+\def\@maketitle{%
+  \newpage
+  \null
+  \vskip 1em%
+  \begin{center}%
+  \let \footnote \thanks
+    {\LARGE \@title \par}%
+    \vskip 1em%
+    %{\large \@date}%
+  \end{center}%
+  \par
+  \vskip 1em}
+\makeatother
+
+\usepackage{lipsum}  
+% \usepackage{cmbright} % Change the font by zee
+
+\begin{document}
+
+\maketitle
+
+
+\noindent
+\begin{tabular}{rl}
+    Nama / NIP   : & Satria\ Kende\ Bin\ Samuel\ Tappi\ / \ 6022251113\\
+     Teacher: &  Muhammad Qomaruz Zaman, S.T., M.T., Ph.D.\\
+     Course: & Kecerdasan Buatan\\
+     GitHub link: & \url{https://github.com/satriakende-ITS25/FUZZY-INFERENCE-FOR-PV---SATRIA-KENDE}
+     \\Youtube link: & \url{https://youtu.be/ewUylItOzBc}
+\end{tabular}
+\vspace{1cm}
+
+\section{Pendahuluan}
+Sistem ini digunakan untuk menentukan harga paket PV berdasarkan luasan area dan daya menggunakan metode Fuzzy Inference System (FIS) Sugeno 0-order.
+
+\section{Membership Function}
+
+\subsection{Luasan PV}
+\includegraphics[width=0.5\textwidth]{INPUT 1.png}
+\subsection{Daya PV}
+\includegraphics[width=0.5\textwidth]{INPUT 2.png}
+\vspace{1cm}
+\section{Output Singleton}
+\begin{itemize}
+\item Basic = 30
+\item Premium = 60
+\item Platinum = 90
+\end{itemize}
+
+\section{Rule Base}
+
+\begin{tabular}{|c|c|c|c|}
+\hline
+PV $\backslash$ Daya & Kecil & Menengah & Besar \\
+\hline
+Sedikit & Basic & Basic & Premium \\
+\hline
+Sedang & Basic & Premium & Platinum \\
+\hline
+Banyak & Premium & Platinum & Platinum \\
+\hline
+\end{tabular}
+
+\section{Penjelasan Rule}
+
+\begin{itemize}
+\item Jika PV sedikit dan daya kecil maka digunakan paket Basic karena kebutuhan energi rendah.
+\item Jika PV sedikit dan daya besar maka digunakan paket Premium karena daya tinggi.
+\item Jika PV sedang dan daya menengah maka digunakan paket Premium karena kebutuhan sedang.
+\item Jika PV besar dan daya besar maka digunakan paket Platinum karena kebutuhan energi tinggi.
+\end{itemize}
+
+\section{Kesimpulan}
+Metode FIS Sugeno dapat digunakan untuk menentukan harga paket PV secara sederhana dan efektif.
+
+\end{document}
